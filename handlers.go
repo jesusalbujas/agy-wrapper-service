@@ -308,7 +308,18 @@ func (app *application) handleModels(w http.ResponseWriter, r *http.Request) {
 		}
 		models = append(models, map[string]string{"id": id, "name": name})
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"levels": []string{"low", "medium", "high"}, "models": models})
+	hasXHigh := false
+	for _, m := range models {
+		if strings.HasSuffix(strings.ToLower(m["id"]), "-xhigh") {
+			hasXHigh = true
+			break
+		}
+	}
+	levels := []string{"low", "medium", "high"}
+	if hasXHigh {
+		levels = append(levels, "xhigh")
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"levels": levels, "models": models})
 }
 
 func (app *application) handleSession(w http.ResponseWriter, r *http.Request) {

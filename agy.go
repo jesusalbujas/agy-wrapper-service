@@ -57,6 +57,8 @@ func normalizeLevel(level string) string {
 		return "medium"
 	case "high", "3":
 		return "high"
+	case "xhigh", "extra_high", "extra-high", "4":
+		return "xhigh"
 	default:
 		return strings.ToLower(strings.TrimSpace(level))
 	}
